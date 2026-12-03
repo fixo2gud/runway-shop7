@@ -1,0 +1,8 @@
+{
+  "name": "try-the-look-runway",
+  "private": true,
+  "description": "Try the Look. runway shop with admin panel (Netlify)",
+  "dependencies": {
+    "@netlify/blobs": "^8.0.0"
+  }
+}

@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — Try the Look.</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#151413;background:#f6f6f5;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #151413;outline-offset:2px}
+.login{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.login form{width:min(380px,100%);background:#fff;border:1px solid #d9d9d9;padding:32px;display:flex;flex-direction:column;gap:16px}
+.login h1{margin:0;font-weight:400;font-size:26px;letter-spacing:-.02em}
+.login p{margin:0;font-size:12px;color:#66625c;line-height:1.5}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#3a3733;min-width:0}
+input[type=text],input[type=password],input[type=number],input[type=url],select,textarea{width:100%;padding:10px;border:1px solid #c8c8c8;background:#fff;font-size:14px;border-radius:0;min-width:0}
+textarea{resize:vertical;min-height:70px}
+.btn{min-height:40px;padding:0 16px;border:1px solid #151413;background:#151413;color:#fff;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fff;color:#151413}
+.btn.small{min-height:32px;padding:0 12px;font-size:12px}
+.btn.danger{background:#fff;color:#b00020;border-color:#b00020}
+.btn:disabled{opacity:.5;cursor:wait}
+.err{color:#b00020;font-size:12px;min-height:1.2em;margin:0}
+header{display:flex;align-items:center;gap:16px;padding:0 24px;height:64px;background:#fff;border-bottom:1px solid #e4e4e4;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-weight:400;font-size:18px;margin-right:auto}
+header a{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.draftbar{max-width:1100px;margin:16px auto 0;padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff7e6;border:1px solid #e0b85c;font-size:13px}
+.draftbar.live{background:#eef7f0;border-color:#9fcaa9}
+.draftbar span{flex:1;min-width:220px}
+nav.tabs{display:flex;gap:4px;padding:16px 24px 0;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+nav.tabs button{padding:10px 14px;border:1px solid #d9d9d9;border-bottom:0;background:#eee;font-size:13px;cursor:pointer;position:relative}
+nav.tabs button[aria-selected=true]{background:#fff;font-weight:600}
+.dot{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#b00020;color:#fff;font-size:11px;line-height:18px;text-align:center}
+main{max-width:1100px;margin:0 auto;padding:0 24px 80px}
+.panel{background:#fff;border:1px solid #d9d9d9;padding:24px}
+.hint{font-size:12px;color:#66625c;margin:0 0 18px;line-height:1.5}
+.sec-h{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.sec-h h2{margin:0;font-weight:500;font-size:16px}
+.list{display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #e4e4e4}
+.item:first-child{border-top:0}
+.thumb{width:64px;height:80px;background:#efefef;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{font-size:13px;line-height:1.5;min-width:0}
+.meta b{font-weight:600}
+.meta small{color:#66625c;display:block;overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:1px solid #c8c8c8;color:#3a3733;margin-left:6px;vertical-align:middle}
+.badge.on{background:#151413;color:#fff;border-color:#151413}
+.editor{border:1px solid #151413;padding:20px;margin-bottom:24px;background:#fcfcfb}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fields{display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.checks{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.checks label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.photo{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.photo .prev{width:120px;height:150px;background:#efefef;overflow:hidden;position:relative;flex-shrink:0}
+.photo .prev img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .col{display:flex;flex-direction:column;gap:10px;min-width:220px;flex:1}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sizes label{font-size:12px;display:flex;flex-direction:column;gap:4px;color:#3a3733}
+.stage{position:relative;width:240px;max-width:100%;aspect-ratio:9/16;background:#efefef;overflow:hidden;cursor:crosshair;user-select:none}
+.stage img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.stage .pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:2px solid #151413;font-size:12px;line-height:22px;text-align:center;font-weight:600;pointer-events:none;transform:translateZ(0)}
+.stage .pin.on{background:#151413;color:#fff}
+.pieces{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.piece{display:grid;grid-template-columns:28px 1fr auto auto;gap:8px;align-items:center}
+.piece .n{width:24px;height:24px;border-radius:50%;background:#151413;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.piece.on .n{background:#b00020}
+.grip{cursor:grab;font-size:18px;line-height:1;padding:0 4px;user-select:none;color:#66625c}
+.piece.dragover,.item.dragover{outline:2px dashed #151413;outline-offset:2px}
+.mv{display:flex;gap:4px}
+.mv button{min-height:28px;min-width:30px;padding:0 6px;font-size:12px}
+.look{border:1px solid #d9d9d9;padding:20px;margin-bottom:18px}
+.look h3{margin:0 0 12px;font-weight:600;font-size:14px}
+.rev{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;padding:16px 0;border-top:1px solid #e4e4e4}
+.rev:first-of-type{border-top:0}
+.rev p{margin:6px 0 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.rev small{color:#66625c}
+.chats{display:grid;grid-template-columns:300px 1fr;gap:20px;min-height:460px}
+.clist{border-right:1px solid #e4e4e4;display:flex;flex-direction:column;max-height:620px;overflow:auto}
+.clist button{text-align:left;padding:12px;border:0;border-bottom:1px solid #eee;background:#fff;cursor:pointer;font-size:13px}
+.clist button[aria-current=true]{background:#f1f1ef}
+.clist small{display:block;color:#66625c;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tlog{display:flex;flex-direction:column;gap:10px;max-height:460px;overflow:auto;padding:4px}
+.msg{max-width:78%;padding:10px 12px;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f1ef;align-self:flex-start}
+.msg.out{background:#151413;color:#fff;align-self:flex-end}
+.msg small{display:block;font-size:10px;opacity:.7;margin-top:4px}
+.tform{display:flex;gap:8px;margin-top:12px}
+.tform textarea{min-height:44px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#151413;color:#fff;padding:12px 20px;font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20;max-width:90vw}
+.toast.on{opacity:1}
+.toast.bad{background:#b00020}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.chats{grid-template-columns:1fr}.clist{border-right:0;max-height:260px}.item{grid-template-columns:52px 1fr}.item .btn{grid-column:1/-1}.piece{grid-template-columns:24px 1fr}header{padding:0 14px}main,nav.tabs{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<div class="login" id="login" hidden>
+  <form id="login-form" autocomplete="off">
+    <h1>Admin</h1>
+    <p>Enter the admin password to edit the live site.</p>
+    <label class="f">Password<input type="password" id="pw" autocomplete="current-password" required autofocus></label>
+    <p class="err" id="login-err" role="alert"></p>
+    <button class="btn" type="submit" id="login-btn">Sign in</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1>Try the Look. — Admin</h1>
+    <a href="/" target="_blank" rel="noopener">View site ↗</a>
+    <button class="btn ghost" id="logout" type="button">Sign out</button>
+  </header>
+  <div class="draftbar" id="draftbar" role="status"><span id="draft-msg"></span><button class="btn" id="publish-btn" type="button">Publish changes</button><button class="btn ghost" id="discard-btn" type="button">Discard changes</button></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="products">Products</button>
+    <button role="tab" aria-selected="false" data-tab="stock">Stock</button>
+    <button role="tab" aria-selected="false" data-tab="looks">Looks</button>
+    <button role="tab" aria-selected="false" data-tab="gallery">Gallery</button>
+    <button role="tab" aria-selected="false" data-tab="chats">Chats <span class="dot" id="chat-dot" hidden>0</span></button>
+    <button role="tab" aria-selected="false" data-tab="help">Stores &amp; Help</button>
+    <button role="tab" aria-selected="false" data-tab="site">Site &amp; social</button>
+    <button role="tab" aria-selected="false" data-tab="ai">AI assistant</button>
+    <button role="tab" aria-selected="false" data-tab="reviews">Reviews</button>
+  </nav>
+  <main>
+    <section class="panel" id="tab-products"></section>
+    <section class="panel" id="tab-stock" hidden></section>
+    <section class="panel" id="tab-looks" hidden></section>
+    <section class="panel" id="tab-gallery" hidden></section>
+    <section class="panel" id="tab-chats" hidden></section>
+    <section class="panel" id="tab-help" hidden></section>
+    <section class="panel" id="tab-site" hidden></section>
+    <section class="panel" id="tab-ai" hidden></section>
+    <section class="panel" id="tab-reviews" hidden></section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SHOE_SIZES=['40','41','42','43','44','45','46'],CLOTH_SIZES=['S','M','L','XL'];
+let S=null,D=[],INFO={},tab='products',CH=[],OPEN=null,editingId=undefined,LOOKS=null,GAL=null,FAQ=null,STORES=null;
+const toastEl=$('#toast');let tt=0;
+function toast(m,bad){toastEl.textContent=m;toastEl.className='toast on'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),3000)}
+async function api(method,url,body){
+  const opts={method,headers:{'content-type':'application/json'},credentials:'same-origin'};
+  if(method!=='GET')opts.body=JSON.stringify(body??{});
+  const r=await fetch(url,opts);
+  let j={};try{j=await r.json()}catch{}
+  if(r.status===401&&url!=='/api/login'){showLogin();throw new Error('Signed out')}
+  if(!r.ok)throw new Error(j.error||('Error '+r.status));
+  return j;
+}
+function showLogin(){$('#app').hidden=true;$('#login').hidden=false;$('#pw').value='';$('#pw').focus()}
+async function refresh(){
+  const j=await api('GET','/api/admin/state');
+  S=j.state;D=j.defaults||[];INFO=j.info||{};
+  if(!LOOKS)LOOKS=JSON.parse(JSON.stringify(S.looks));
+  $('#login').hidden=true;$('#app').hidden=false;
+  drawBar();
+}
+$('#login-form').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#login-btn'),er=$('#login-err');er.textContent='';b.disabled=true;
+  try{await api('POST','/api/login',{password:$('#pw').value});await refresh();renderAll()}
+  catch(err){er.textContent=err.message}finally{b.disabled=false}
+});
+$('#logout').addEventListener('click',async()=>{try{await api('POST','/api/logout',{})}catch{}showLogin()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.tab)));
+const TABS=['products','stock','looks','gallery','chats','help','site','ai','reviews'];
+function selectTab(t){
+  tab=t;
+  document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  TABS.forEach(n=>$('#tab-'+n).hidden=n!==t);
+  if(t==='chats')loadChats();
+  if(t==='looks')renderLooks();
+}
+
+/* ---------- draft / publish ---------- */
+function drawBar(){
+  const d=!!(S&&S.draft),bar=$('#draftbar');
+  bar.classList.toggle('live',!d);
+  $('#draft-msg').textContent=d?'You have changes that are not live yet. Visitors still see the previous version.':'Everything is live. Changes you save here go live when you press Publish.';
+  $('#publish-btn').hidden=!d;$('#discard-btn').hidden=!d;
+}
+$('#publish-btn').addEventListener('click',async()=>{
+  const b=$('#publish-btn');b.disabled=true;
+  try{await api('POST','/api/admin/publish',{});await refresh();renderAll();toast('Published — visitors see the new version')}catch(e){toast(e.message,true)}finally{b.disabled=false}
+});
+$('#discard-btn').addEventListener('click',async()=>{
+  if(!confirm('Throw away all unpublished changes and go back to the live version?'))return;
+  try{await api('POST','/api/admin/discard',{});LOOKS=null;GAL=null;STORES=null;FAQ=null;await refresh();renderAll();toast('Changes discarded')}catch(e){toast(e.message,true)}
+});
+
+/* ---------- helpers ---------- */
+function allIds(){return Object.keys(S.products)}
+function pname(id){return S.products[id]?S.products[id].name:id}
+function money(v){return '$'+Number(v||0).toFixed(2)}
+function sizesFor(p){return Array.isArray(p.sizes)?p.sizes:[]}
+function fileToDataUrl(file,maxSide=1600){
+  return new Promise((ok,no)=>{
+    const u=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      const k=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.86));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('That file is not a picture I can read.'))};
+    img.src=u;
+  });
+}
+async function uploadFile(file){
+  if(!/^image\//.test(file.type))throw new Error('Please choose a picture file (JPG, PNG or WebP).');
+  const data=await fileToDataUrl(file);
+  const j=await api('POST','/api/admin/upload',{data});
+  return j.url;
+}
+function photoBox(initialUrl,onChange){
+  const wrap=document.createElement('div');wrap.className='photo';
+  wrap.innerHTML=`<div class="prev"><img alt=""></div><div class="col">
+    <label class="f">Upload a photo from your computer<input type="file" accept="image/*"></label>
+    <label class="f">…or paste a picture link (https://)<input type="url" maxlength="500" placeholder="https://…"></label>
+    <span class="hint" style="margin:0"></span></div>`;
+  const img=wrap.querySelector('img'),file=wrap.querySelector('input[type=file]'),link=wrap.querySelector('input[type=url]'),note=wrap.querySelector('.hint');
+  let url=initialUrl||'';
+  const show=()=>{img.src=url||'';img.hidden=!url};show();
+  file.addEventListener('change',async()=>{
+    const f=file.files[0];if(!f)return;note.textContent='Uploading…';
+    try{url=await uploadFile(f);show();note.textContent='Photo uploaded.';onChange&&onChange(url)}
+    catch(e){note.textContent='';toast(e.message,true)}finally{file.value=''}
+  });
+  link.addEventListener('change',()=>{url=link.value.trim();show();note.textContent=url?'Link set.':'';onChange&&onChange(url)});
+  wrap.getUrl=()=>url;
+  return wrap;
+}
+
+/* ---------- products ---------- */
+function productCard(id){
+  const p=S.products[id],isNew=!p.custom&&D.includes(id);
+  const tags=[p.custom?'Added':'Built-in',p.hidden&&'Hidden',p.soldOut&&'Sold out',p.gift&&'Gift',p.isNew&&'New'].filter(Boolean);
+  const cats=['men','women','kids'].filter(k=>p.categories&&p.categories[k]).join(', ')||'no category';
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<div class="thumb"><img alt="" src="${esc(p.image)}"></div>
+    <div class="meta"><b>${esc(p.name)}</b> <span class="badge${p.custom?' on':''}">${tags.join('</span> <span class="badge">')}</span>
+      <small>${esc(p.vendor)} · ${p.salePrice!=null?`<s>${money(p.price)}</s> ${money(p.salePrice)}`:money(p.price)} · sizes ${esc(sizesFor(p).join(', '))} · ${esc(cats)}</small></div>
+    <button class="btn ghost small" type="button">Edit</button>`;
+  d.querySelector('button').addEventListener('click',()=>openEditor(id));
+  return d;
+}
+function renderProducts(){
+  const root=$('#tab-products');root.textContent='';
+  const head=document.createElement('div');head.className='sec-h';
+  head.innerHTML=`<div><h2>Products</h2><p class="hint" style="margin:4px 0 0">Changes go live as soon as you press Save. Add new products with the button, then open any product to change its photo, name, price, sizes and stock.</p></div>`;
+  const add=document.createElement('button');add.className='btn';add.type='button';add.textContent='+ Add product';
+  add.addEventListener('click',()=>openEditor(null));head.appendChild(add);root.appendChild(head);
+  if(editingId!==undefined)root.appendChild(editorBox());
+  const list=document.createElement('div');list.className='list';
+  const ids=allIds().sort((a,b)=>(S.products[b].custom?1:0)-(S.products[a].custom?1:0));
+  ids.forEach(id=>list.appendChild(productCard(id)));
+  root.appendChild(list);
+}
+function openEditor(id){editingId=id;renderProducts();const e=document.querySelector('.editor');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
+function editorBox(){
+  const id=editingId,isNew=id===null,p=isNew?{name:'',vendor:'FIXO',price:'',salePrice:null,description:'',image:'',sizes:[],categories:{men:true,women:false,kids:false},isNew:false,gift:false,hidden:false,soldOut:false,custom:true}:S.products[id];
+  const box=document.createElement('div');box.className='editor';
+  const builtIn=!isNew&&!p.custom;
+  box.innerHTML=`<div class="sec-h"><h2>${isNew?'New product':esc(p.name)}</h2>${builtIn?'<span class="badge">Built-in product</span>':''}</div>
+    <div class="fields">
+      <div class="grid2">
+        <label class="f">Name<input type="text" maxlength="80" data-k="name" value="${esc(p.name)}"></label>
+        <label class="f">Brand line<input type="text" maxlength="60" data-k="vendor" value="${esc(p.vendor)}"></label>
+      </div>
+      <div class="grid3">
+        <label class="f">Price (USD)<input type="number" min="0.01" step="0.01" data-k="price" value="${p.price===''?'':esc(p.price)}"></label>
+        <label class="f">Sale price (optional)<input type="number" min="0" step="0.01" data-k="salePrice" value="${p.salePrice==null?'':esc(p.salePrice)}"></label>
+        <div></div>
+      </div>
+      <label class="f">Description<textarea maxlength="300" data-k="description">${esc(p.description)}</textarea></label>
+      <div><span class="tag" style="font-size:11px;color:#3a3733">Photo</span><div data-photo></div></div>
+      <div>
+        <div class="row" style="margin-bottom:8px"><span style="font-size:11px;color:#3a3733">Sizes (comma separated)</span>
+          <button class="btn ghost small" type="button" data-preset="shoe">Shoes 40–46</button>
+          <button class="btn ghost small" type="button" data-preset="cloth">Clothes S–XL</button></div>
+        <input type="text" maxlength="200" data-k="sizes" value="${esc(sizesFor(p).join(', '))}" placeholder="S, M, L, XL">
+      </div>
+      <div><span style="font-size:11px;color:#3a3733">Stock per size (leave empty = not tracked, 0 = sold out)</span><div class="sizes" data-stock style="margin-top:8px"></div></div>
+      <div><span style="font-size:11px;color:#3a3733">Shown in</span>
+        <div class="checks" style="margin-top:8px">
+          <label><input type="checkbox" data-c="men"${p.categories&&p.categories.men?' checked':''}> Men</label>
+          <label><input type="checkbox" data-c="women"${p.categories&&p.categories.women?' checked':''}> Women</label>
+          <label><input type="checkbox" data-c="kids"${p.categories&&p.categories.kids?' checked':''}> Kids</label></div></div>
+      <div class="checks">
+        <label><input type="checkbox" data-k="isNew"${p.isNew?' checked':''}> New &amp; Outstanding</label>
+        <label><input type="checkbox" data-k="gift"${p.gift?' checked':''}> Gift</label>
+        <label><input type="checkbox" data-k="soldOut"${p.soldOut?' checked':''}> Sold out</label>
+        <label><input type="checkbox" data-k="hidden"${p.hidden?' checked':''}> Hide from the shop</label></div>
+      <p class="err" data-err></p>
+      <div class="row">
+        <button class="btn" type="button" data-save>${isNew?'Add product':'Save'}</button>
+        <button class="btn ghost" type="button" data-cancel>Cancel</button>
+        ${isNew?'':(builtIn?'<button class="btn danger" type="button" data-del>Reset to original</button>':'<button class="btn danger" type="button" data-del>Delete product</button>')}
+      </div>
+    </div>`;
+  let photoUrl=p.image||'';
+  const ph=photoBox(photoUrl,u=>photoUrl=u);box.querySelector('[data-photo]').appendChild(ph);
+  const sizeInput=box.querySelector('[data-k=sizes]');
+  const stockBox=box.querySelector('[data-stock]');
+  const curStock=(!isNew&&S.stock[id])||{};
+  const drawStock=()=>{
+    const list=sizeInput.value.split(',').map(x=>x.trim()).filter(Boolean);
+    const keep={};stockBox.querySelectorAll('input[data-sz]').forEach(i=>keep[i.dataset.sz]=i.value);
+    stockBox.textContent='';
+    if(!list.length){stockBox.innerHTML='<span class="hint" style="margin:0">Add sizes above first.</span>';return}
+    [...new Set(list)].forEach(sz=>{
+      const l=document.createElement('label');
+      const v=keep[sz]!==undefined?keep[sz]:(curStock[sz]!=null?String(curStock[sz]):'');
+      l.innerHTML=`${esc(sz)}<input type="number" min="0" step="1" data-sz="${esc(sz)}" value="${esc(v)}">`;stockBox.appendChild(l);
+    });
+  };
+  drawStock();sizeInput.addEventListener('input',drawStock);
+  box.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{sizeInput.value=(b.dataset.preset==='shoe'?SHOE_SIZES:CLOTH_SIZES).join(', ');drawStock()}));
+  box.querySelector('[data-cancel]').addEventListener('click',()=>{editingId=undefined;renderProducts()});
+  const del=box.querySelector('[data-del]');
+  if(del)del.addEventListener('click',async()=>{
+    const msg=builtIn?'Reset this built-in product to its original name, photo, price and sizes?':'Delete this product? It will disappear from the shop and from every look.';
+    if(!confirm(msg))return;
+    try{await api('DELETE','/api/admin/products/'+id);await refresh();editingId=undefined;renderAll();toast(builtIn?'Reset':'Deleted — press Publish to make it live')}catch(e){toast(e.message,true)}
+  });
+  box.querySelector('[data-save]').addEventListener('click',async ev=>{
+    const btn=ev.currentTarget,err=box.querySelector('[data-err]');err.textContent='';
+    const val=k=>box.querySelector(`[data-k=${k}]`);
+    const cats={};box.querySelectorAll('[data-c]').forEach(c=>cats[c.dataset.c]=c.checked);
+    const sizes=sizeInput.value.split(',').map(x=>x.trim()).filter(Boolean);
+    const body={name:val('name').value.trim(),vendor:val('vendor').value.trim(),price:val('price').value,salePrice:val('salePrice').value,description:val('description').value,
+      image:photoUrl,sizes,categories:cats,isNew:val('isNew').checked,gift:val('gift').checked,soldOut:val('soldOut').checked,hidden:val('hidden').checked};
+    if(!body.image){err.textContent='Please add a photo first.';return}
+    btn.disabled=true;
+    try{
+      let pid=id;
+      if(isNew){const r=await api('POST','/api/admin/products',body);pid=r.id}
+      else await api('PUT','/api/admin/products/'+id,body);
+      const st={};stockBox.querySelectorAll('input[data-sz]').forEach(i=>{if(i.value!=='')st[i.dataset.sz]=Number(i.value)});
+      await api('PUT','/api/admin/stock/'+pid,{stock:st});
+      await refresh();editingId=undefined;renderAll();toast(isNew?'Product added — press Publish to make it live':'Saved — press Publish to make it live');
+    }catch(e){err.textContent=e.message;toast(e.message,true)}finally{btn.disabled=false}
+  });
+  return box;
+}
+
+/* ---------- stock ---------- */
+function renderStock(){
+  const root=$('#tab-stock');root.textContent='';
+  const h=document.createElement('div');h.className='sec-h';h.innerHTML='<div><h2>Stock</h2><p class="hint" style="margin:4px 0 0">Type how many pieces you have in each size. Leave empty if you do not track it. 0 shows as sold out.</p></div>';root.appendChild(h);
+  const list=document.createElement('div');list.className='list';
+  allIds().forEach(id=>{
+    const p=S.products[id],st=S.stock[id]||{};
+    const d=document.createElement('div');d.className='item';d.style.gridTemplateColumns='1fr auto';
+    d.innerHTML=`<div class="meta"><b>${esc(p.name)}</b><div class="sizes" style="margin-top:8px">${sizesFor(p).map(sz=>`<label>${esc(sz)}<input type="number" min="0" step="1" data-sz="${esc(sz)}" value="${st[sz]!=null?st[sz]:''}"></label>`).join('')||'<span class="hint">No sizes yet — edit the product to add sizes.</span>'}</div></div><button class="btn small" type="button">Save</button>`;
+    d.querySelector('button').addEventListener('click',async ev=>{
+      const b=ev.currentTarget,o={};d.querySelectorAll('input[data-sz]').forEach(i=>{if(i.value!=='')o[i.dataset.sz]=Number(i.value)});
+      b.disabled=true;try{await api('PUT','/api/admin/stock/'+id,{stock:o});await refresh();toast('Stock saved — press Publish to make it live')}catch(e){toast(e.message,true)}finally{b.disabled=false}
+    });
+    list.appendChild(d);
+  });
+  root.appendChild(list);
+}
+
+/* ---------- looks ---------- */
+function renderLooks(){
+  const root=$('#tab-looks');root.textContent='';
+  if(!LOOKS)return;
+  const h=document.createElement('div');h.className='sec-h';
+  h.innerHTML='<div><h2>Looks</h2><p class="hint" style="margin:4px 0 0">Each look has a photo and pieces. Press “Place on photo” next to a piece, then click on the photo where its number should sit. The order of pieces decides the numbers and the order in the list: put tops first and shoes last.</p></div>';
+  const save=document.createElement('button');save.className='btn';save.type='button';save.textContent='Save all looks';
+  h.appendChild(save);root.appendChild(h);
+  const err=document.createElement('p');err.className='err';root.appendChild(err);
+  const cards=[];
+  LOOKS.forEach((L,i)=>{
+    const c=document.createElement('div');c.className='look';
+    c.innerHTML=`<h3>Look ${i+1}</h3>
+      <div class="grid2" style="margin-bottom:14px">
+        <label class="f">Name<input type="text" maxlength="60" data-k="name" value="${esc(L.name)}"></label>
+        <label class="f">Short line under the name<input type="text" maxlength="140" data-k="description" value="${esc(L.description||'')}"></label>
+      </div>
+      <div class="grid2" style="grid-template-columns:240px 1fr;align-items:start">
+        <div><div class="stage" data-stage><img alt="" src="${esc(L.image)}"></div></div>
+        <div>
+          <div data-photo></div>
+          <div class="pieces" data-pieces></div>
+          <div class="row" style="margin-top:10px"><button class="btn ghost small" type="button" data-add>+ Add piece</button></div>
+        </div>
+      </div>`;
+    let active=null;
+    const stage=c.querySelector('[data-stage]'),img=stage.querySelector('img'),pl=c.querySelector('[data-pieces]');
+    const ph=photoBox(L.image,u=>{L.image=u;img.src=u});c.querySelector('[data-photo]').appendChild(ph);
+    const products=allIds().map(id=>`<option value="${esc(id)}">${esc(pname(id))}</option>`).join('');
+    const drawPins=()=>{
+      stage.querySelectorAll('.pin').forEach(x=>x.remove());
+      L.pieces.forEach((pc,k)=>{const s=document.createElement('span');s.className='pin'+(active===k?' on':'');s.textContent=k+1;s.style.left=pc.x+'%';s.style.top=pc.y+'%';stage.appendChild(s)});
+    };
+    const drawPieces=()=>{
+      pl.textContent='';
+      L.pieces.forEach((pc,k)=>{
+        const r=document.createElement('div');r.className='piece'+(active===k?' on':'');
+        r.innerHTML=`<span class="grip" draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><span class="n">${k+1}</span><select data-pid>${products.replace(`value="${esc(pc.pid)}"`,`value="${esc(pc.pid)}" selected`)}</select>
+          <span class="row mv"><button class="btn ghost small" type="button" data-up aria-label="Move up"${k===0?' disabled':''}>▲</button><button class="btn ghost small" type="button" data-down aria-label="Move down"${k===L.pieces.length-1?' disabled':''}>▼</button></span>
+          <button class="btn ghost small" type="button" data-place>${active===k?'Click photo…':'Place on photo'}</button>
+          <button class="btn ghost small" type="button" data-rm aria-label="Remove piece ${k+1}">✕</button>`;
+        const movePiece=(to)=>{if(to<0||to>=L.pieces.length||to===k)return;const[x]=L.pieces.splice(k,1);L.pieces.splice(to,0,x);active=null;drawPieces();drawPins()};
+        r.querySelector('.grip').addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(k));e.dataTransfer.effectAllowed='move'});
+        r.addEventListener('dragover',e=>{e.preventDefault();r.classList.add('dragover')});
+        r.addEventListener('dragleave',()=>r.classList.remove('dragover'));
+        r.addEventListener('drop',e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(from)&&from!==k){const[x]=L.pieces.splice(from,1);L.pieces.splice(k,0,x);active=null;drawPieces();drawPins()}});
+        r.querySelector('[data-up]').addEventListener('click',()=>movePiece(k-1));
+        r.querySelector('[data-down]').addEventListener('click',()=>movePiece(k+1));
+        r.querySelector('select').addEventListener('change',e=>{pc.pid=e.target.value});
+        r.querySelector('[data-place]').addEventListener('click',()=>{active=active===k?null:k;drawPieces();drawPins()});
+        r.querySelector('[data-rm]').addEventListener('click',()=>{L.pieces.splice(k,1);if(active===k)active=null;drawPieces();drawPins()});
+        pl.appendChild(r);
+      });
+      if(!L.pieces.length)pl.innerHTML='<span class="hint" style="margin:0">No pieces yet.</span>';
+      c.querySelector('[data-add]').disabled=L.pieces.length>=6;
+    };
+    stage.addEventListener('click',e=>{
+      if(active===null){toast('Press “Place on photo” next to a piece first.',true);return}
+      const r=stage.getBoundingClientRect();
+      const x=Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)));
+      const y=Math.round(Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100)));
+      L.pieces[active].x=x;L.pieces[active].y=y;drawPins();
+    });
+    c.querySelector('[data-add]').addEventListener('click',()=>{
+      if(L.pieces.length>=6)return;
+      L.pieces.push({pid:allIds()[0]||'',x:50,y:50});active=L.pieces.length-1;drawPieces();drawPins();
+    });
+    c.querySelectorAll('input[data-k]').forEach(i=>i.addEventListener('input',()=>{L[i.dataset.k]=i.value;if(i.dataset.k==='name')c.querySelector('h3').textContent='Look '+(i.closest('.look')&&cards.indexOf(c)+1)+(i.value?': '+i.value:'')}));
+    cards.push(c);root.appendChild(c);
+    drawPieces();drawPins();
+    c._draw=()=>{drawPieces();drawPins()};
+  });
+  save.addEventListener('click',async()=>{
+    err.textContent='';
+    const items=LOOKS.map(L=>({name:L.name,description:L.description||'',image:L.image,pieces:L.pieces.filter(p=>p.pid)}));
+    save.disabled=true;
+    try{await api('PUT','/api/admin/looks',{items});await refresh();LOOKS=JSON.parse(JSON.stringify(S.looks));toast('Looks saved — press Publish to make it live')}
+    catch(e){err.textContent=e.message;toast(e.message,true)}finally{save.disabled=false}
+  });
+}
+
+/* ---------- gallery ---------- */
+function renderGallery(){
+  const root=$('#tab-gallery');root.textContent='';
+  if(!GAL)GAL=JSON.parse(JSON.stringify(S.gallery||[]));
+  const h=document.createElement('div');h.className='sec-h';
+  h.innerHTML='<div><h2>Gallery</h2><p class="hint" style="margin:4px 0 0">Photos on the Gallery page. Upload from your computer, or paste a picture link. Pick Men, Women or Kids for each photo.</p></div>';
+  root.appendChild(h);
+  const up=document.createElement('div');up.className='row';up.style.marginBottom='18px';
+  up.innerHTML=`<label class="btn" style="cursor:pointer">Upload photos from computer<input type="file" accept="image/*" multiple hidden></label>
+    <input type="url" maxlength="500" placeholder="…or paste a picture link (https://)" style="max-width:340px;flex:1"><button class="btn ghost" type="button">Add link</button><span class="hint" style="margin:0" data-note></span>`;
+  root.appendChild(up);
+  const note=up.querySelector('[data-note]');
+  const file=up.querySelector('input[type=file]'),link=up.querySelector('input[type=url]');
+  const add=async urls=>{GAL.push(...urls.map(u=>({id:null,category:'men',image:u,title:'',look:null,productId:null})));await saveGallery();};
+  file.addEventListener('change',async()=>{
+    const files=[...file.files];file.value='';if(!files.length)return;
+    const urls=[];
+    for(let i=0;i<files.length;i++){note.textContent=`Uploading ${i+1} of ${files.length}…`;try{urls.push(await uploadFile(files[i]))}catch(e){toast(e.message,true)}}
+    note.textContent='';if(urls.length)await add(urls);
+  });
+  up.querySelector('button').addEventListener('click',async()=>{const u=link.value.trim();if(!u)return;link.value='';await add([u])});
+  const list=document.createElement('div');list.className='list';
+  GAL.forEach((g,i)=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML=`<span class="grip" draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><div class="thumb"><img alt="" src="${esc(g.image)}"></div>
+      <div class="row mv" style="flex-direction:column;align-items:stretch;gap:6px"><button class="btn ghost small" type="button" data-up aria-label="Move up"${i===0?' disabled':''}>▲</button><button class="btn ghost small" type="button" data-down aria-label="Move down"${i===GAL.length-1?' disabled':''}>▼</button></div>
+      <div class="grid3" style="gap:8px">
+        <label class="f">Shown in<select data-k="category"><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option></select></label>
+        <label class="f">Title (optional)<input type="text" maxlength="80" data-k="title" value="${esc(g.title||'')}"></label>
+        <label class="f">Link to a product<select data-k="productId"><option value="">None</option>${allIds().map(id=>`<option value="${esc(id)}">${esc(pname(id))}</option>`).join('')}</select></label>
+      </div>
+      <button class="btn danger small" type="button">Remove</button>`;
+    d.querySelector('[data-k=category]').value=g.category;d.querySelector('[data-k=productId]').value=g.productId||'';
+    d.querySelectorAll('[data-k]').forEach(f=>f.addEventListener('change',()=>{GAL[i][f.dataset.k]=f.value||null;GAL[i].category=GAL[i].category||'men'}));
+    d.querySelector('[data-k=title]').addEventListener('input',e=>GAL[i].title=e.target.value);
+    d.querySelector('.btn.danger').addEventListener('click',async()=>{if(!confirm('Remove this photo from the gallery?'))return;GAL.splice(i,1);await saveGallery()});
+    const moveG=async to=>{if(to<0||to>=GAL.length||to===i)return;const[x]=GAL.splice(i,1);GAL.splice(to,0,x);await saveGallery()};
+    d.querySelector('.grip').addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'});
+    d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('dragover')});
+    d.addEventListener('dragleave',()=>d.classList.remove('dragover'));
+    d.addEventListener('drop',async e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(from)&&from!==i){const[x]=GAL.splice(from,1);GAL.splice(i,0,x);await saveGallery()}});
+    d.querySelector('[data-up]').addEventListener('click',()=>moveG(i-1));
+    d.querySelector('[data-down]').addEventListener('click',()=>moveG(i+1));
+    list.appendChild(d);
+  });
+  if(!GAL.length)list.innerHTML='<p class="hint">No photos yet.</p>';
+  root.appendChild(list);
+  const sv=document.createElement('div');sv.className='row';sv.style.marginTop='18px';
+  sv.innerHTML='<button class="btn" type="button">Save gallery</button>';
+  sv.querySelector('button').addEventListener('click',saveGallery);root.appendChild(sv);
+}
+async function saveGallery(){
+  try{
+    const items=GAL.map(g=>({id:g.id||undefined,category:g.category||'men',image:g.image,title:g.title||'',look:g.look??null,productId:g.productId||null}));
+    const j=await api('PUT','/api/admin/gallery',{items});S.gallery=j.items;S.draft=true;drawBar();GAL=JSON.parse(JSON.stringify(j.items));renderGallery();toast('Gallery saved — press Publish to make it live');
+  }catch(e){toast(e.message,true)}
+}
+
+/* ---------- stores & help ---------- */
+function renderHelp(){
+  const root=$('#tab-help');root.textContent='';
+  if(!STORES)STORES=JSON.parse(JSON.stringify(S.stores||[]));
+  if(!FAQ)FAQ=JSON.parse(JSON.stringify(S.faqs||[]));
+  const h=document.createElement('div');h.className='sec-h';h.innerHTML='<div><h2>Stores</h2><p class="hint" style="margin:4px 0 0">Shown under “Find a Store”. Map links must start with https://.</p></div>';root.appendChild(h);
+  const sl=document.createElement('div');sl.className='fields';root.appendChild(sl);
+  const drawStores=()=>{
+    sl.textContent='';
+    STORES.forEach((s,i)=>{
+      const c=document.createElement('div');c.className='look';
+      c.innerHTML=`<div class="grid2"><label class="f">Name<input type="text" maxlength="80" data-k="name" value="${esc(s.name)}"></label><label class="f">Phone<input type="text" maxlength="30" data-k="phone" value="${esc(s.phone||'')}"></label></div>
+        <div class="grid2" style="margin-top:12px"><label class="f">Address<input type="text" maxlength="160" data-k="address" value="${esc(s.address||'')}"></label><label class="f">Opening hours<input type="text" maxlength="120" data-k="hours" value="${esc(s.hours||'')}"></label></div>
+        <div class="row" style="margin-top:12px"><label class="f" style="flex:1">Map link (https://)<input type="url" maxlength="500" data-k="mapUrl" value="${esc(s.mapUrl||'')}"></label><button class="btn danger small" type="button">Remove</button></div>`;
+      c.querySelectorAll('[data-k]').forEach(f=>f.addEventListener('input',()=>STORES[i][f.dataset.k]=f.value));
+      c.querySelector('.btn').addEventListener('click',()=>{STORES.splice(i,1);drawStores()});
+      sl.appendChild(c);
+    });
+    const add=document.createElement('div');add.className='row';
+    add.innerHTML='<button class="btn ghost" type="button">+ Add store</button><button class="btn" type="button">Save stores</button>';
+    add.children[0].addEventListener('click',()=>{STORES.push({name:'',address:'',hours:'',phone:'',mapUrl:''});drawStores()});
+    add.children[1].addEventListener('click',async()=>{try{const j=await api('PUT','/api/admin/stores',{items:STORES});S.stores=j.items;S.draft=true;drawBar();STORES=JSON.parse(JSON.stringify(j.items));toast('Stores saved — press Publish to make it live')}catch(e){toast(e.message,true)}});
+    sl.appendChild(add);
+  };
+  drawStores();
+  const h2=document.createElement('div');h2.className='sec-h';h2.style.marginTop='30px';h2.innerHTML='<div><h2>Help entries</h2><p class="hint" style="margin:4px 0 0">Questions shown on the Help page. Customers see these, and the AI assistant uses them too.</p></div>';root.appendChild(h2);
+  const fl=document.createElement('div');fl.className='fields';root.appendChild(fl);
+  const drawFaq=()=>{
+    fl.textContent='';
+    FAQ.forEach((f,i)=>{
+      const c=document.createElement('div');c.className='look';
+      c.innerHTML=`<label class="f">Question<input type="text" maxlength="140" data-k="q" value="${esc(f.q)}"></label><label class="f" style="margin-top:10px">Answer<textarea maxlength="1000" data-k="a">${esc(f.a)}</textarea></label><div class="row" style="margin-top:10px"><button class="btn danger small" type="button">Remove</button></div>`;
+      c.querySelectorAll('[data-k]').forEach(x=>x.addEventListener('input',()=>FAQ[i][x.dataset.k]=x.value));
+      c.querySelector('.btn').addEventListener('click',()=>{FAQ.splice(i,1);drawFaq()});
+      fl.appendChild(c);
+    });
+    const add=document.createElement('div');add.className='row';
+    add.innerHTML='<button class="btn ghost" type="button">+ Add question</button><button class="btn" type="button">Save help</button>';
+    add.children[0].addEventListener('click',()=>{FAQ.push({q:'',a:''});drawFaq()});
+    add.children[1].addEventListener('click',async()=>{try{const j=await api('PUT','/api/admin/faqs',{items:FAQ.filter(f=>f.q&&f.a)});S.faqs=j.items;S.draft=true;drawBar();FAQ=JSON.parse(JSON.stringify(j.items));toast('Help saved — press Publish to make it live')}catch(e){toast(e.message,true)}});
+    fl.appendChild(add);
+  };
+  drawFaq();
+}
+
+/* ---------- site & social ---------- */
+function renderSite(){
+  const s=S.settings,root=$('#tab-site');root.textContent='';
+  const conn=document.createElement('div');conn.className='hint';conn.style.marginBottom='18px';
+  conn.innerHTML=`<b>Connections</b><br>
+    WhatsApp (chat goes to your phone): ${INFO.relay?'connected':'not connected yet'}${INFO.relay?'':' — see the setup notes'}<br>
+    Google sign-in: ${INFO.google?'on':'off'} · Apple sign-in: ${INFO.apple?'on':'off'} · AI assistant: ${INFO.ai?'key set':'no key yet'}`;
+  root.appendChild(conn);
+  const f=document.createElement('form');f.className='fields';f.noValidate=true;
+  f.innerHTML=`<p class="hint" style="margin:0">Leave a field empty to use the default. Social links must start with https://.</p>
+   <label class="f">Announcement bar text<input type="text" maxlength="160" name="announcement"></label>
+   <div class="grid2"><label class="f">“All products” title<input type="text" maxlength="60" name="shopTitle" placeholder="All products"></label>
+   <label class="f">“All products” subtitle<input type="text" maxlength="200" name="shopSub" placeholder="Every piece from the six looks."></label></div>
+   <label class="f">Chat welcome message<input type="text" maxlength="200" name="chatWelcome" placeholder="Hi! How can we help?"></label>
+   <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="chatEnabled"> Show the chat button on the site</label>
+   <div class="grid2"><label class="f">TikTok link<input type="url" maxlength="500" name="tiktok"></label>
+   <label class="f">Instagram link<input type="url" maxlength="500" name="instagram"></label>
+   <label class="f">Facebook link<input type="url" maxlength="500" name="facebook"></label>
+   <label class="f">YouTube link<input type="url" maxlength="500" name="youtube"></label>
+   <label class="f">X link<input type="url" maxlength="500" name="x"></label>
+   <label class="f">WhatsApp number for chats (country code, digits only)<input type="text" inputmode="numeric" maxlength="30" name="whatsapp" placeholder="66812345678"></label></div>
+   <div class="row"><button class="btn" type="submit">Save</button></div>`;
+  ['announcement','shopTitle','shopSub','chatWelcome','tiktok','instagram','facebook','youtube','x','whatsapp'].forEach(k=>{if(f.elements[k])f.elements[k].value=s[k]||''});
+  f.elements.chatEnabled.checked=s.chatEnabled!==false;
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();const b=f.querySelector('button');
+    const o=Object.assign({},S.settings);
+    ['announcement','shopTitle','shopSub','chatWelcome','tiktok','instagram','facebook','youtube','x','whatsapp'].forEach(k=>o[k]=f.elements[k].value);
+    o.chatEnabled=f.elements.chatEnabled.checked;
+    b.disabled=true;
+    try{await api('PUT','/api/admin/settings',o);await refresh();toast('Saved — press Publish to make it live')}catch(err){toast(err.message,true)}finally{b.disabled=false}
+  });
+  root.appendChild(f);
+}
+
+/* ---------- AI assistant ---------- */
+function renderAI(){
+  const s=S.settings,root=$('#tab-ai');root.textContent='';
+  const h=document.createElement('div');h.className='sec-h';h.innerHTML='<div><h2>AI assistant</h2><p class="hint" style="margin:4px 0 0">When a customer writes in the chat and no person has replied in the last 15 minutes, the AI can answer. It only uses your products, stores, help entries and the notes below. It hands orders, refunds and payment questions to your team.</p></div>';root.appendChild(h);
+  const st=document.createElement('p');st.className='hint';
+  st.innerHTML=INFO.ai?'<b>Status:</b> the AI key is set on the server.':'<b>Status:</b> not connected yet. The shop owner needs to add an ANTHROPIC_API_KEY variable in Netlify (see the setup notes). Until then, chats go to a person only.';
+  root.appendChild(st);
+  const f=document.createElement('form');f.className='fields';f.noValidate=true;
+  f.innerHTML=`<label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="aiEnabled"> Let the AI answer customers in the chat</label>
+    <label class="f">Notes for the AI (opening hours, delivery times, return policy, anything it should know)<textarea name="aiKnowledge" maxlength="6000" style="min-height:220px"></textarea></label>
+    <div class="row"><button class="btn" type="submit">Save</button><span class="hint" style="margin:0">Changes apply to the next message.</span></div>`;
+  f.elements.aiEnabled.checked=!!s.aiEnabled;f.elements.aiKnowledge.value=s.aiKnowledge||'';
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();const b=f.querySelector('button');const o=Object.assign({},S.settings,{aiEnabled:f.elements.aiEnabled.checked,aiKnowledge:f.elements.aiKnowledge.value});
+    b.disabled=true;try{await api('PUT','/api/admin/settings',o);await refresh();toast('AI settings saved — press Publish to make it live')}catch(err){toast(err.message,true)}finally{b.disabled=false}
+  });
+  root.appendChild(f);
+}
+
+/* ---------- chats ---------- */
+function setDot(){const n=CH.reduce((x,c)=>x+(c.unread||0),0),d=$('#chat-dot');d.hidden=!n;d.textContent=n>9?'9+':n}
+async function loadChats(){
+  try{const j=await api('GET','/api/admin/chats');CH=j.chats;setDot();drawList()}catch{}
+  if(OPEN)openChat(OPEN,true);
+}
+function drawList(){
+  const root=$('#tab-chats');
+  if(!root.querySelector('.chats')){
+    root.textContent='';
+    const h=document.createElement('div');h.className='sec-h';h.innerHTML='<div><h2>Chats</h2><p class="hint" style="margin:4px 0 0">Visitor messages. Replies you send here appear on the site. Messages can also come to your WhatsApp.</p></div>';root.appendChild(h);
+    const w=document.createElement('div');w.className='chats';w.innerHTML='<div class="clist" data-list></div><div data-view><p class="hint">Choose a conversation.</p></div>';root.appendChild(w);
+  }
+  const L=root.querySelector('[data-list]');L.textContent='';
+  if(!CH.length){L.innerHTML='<p class="hint" style="padding:12px">No chats yet.</p>';return}
+  CH.forEach(c=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-current',String(OPEN===c.id));
+    b.innerHTML=`<b>${esc(c.name)}</b> <span class="hint" style="margin:0">#${esc(c.code)}</span>${c.unread?` <span class="dot">${c.unread}</span>`:''}<small>${esc(c.last?(c.last.from==='visitor'?'':'You: ')+c.last.text:'')}</small>`;
+    b.addEventListener('click',()=>{OPEN=c.id;drawList();openChat(c.id)});
+    L.appendChild(b);
+  });
+}
+async function openChat(id,quiet){
+  try{
+    const j=await api('GET','/api/admin/chats/'+id);const c=j.chat,v=$('#tab-chats [data-view]');if(!v)return;
+    const same=v.dataset.id===id&&v.querySelector('.tform');
+    if(!same){
+      v.dataset.id=id;
+      v.innerHTML=`<div class="row" style="margin-bottom:10px"><b>${esc(c.name)}</b><span class="hint" style="margin:0">Code #${esc(c.code)}</span><span style="flex:1"></span><button class="btn danger small" type="button" data-del>Delete chat</button></div><div class="tlog"></div>
+        <form class="tform"><textarea maxlength="1000" placeholder="Type a reply…" aria-label="Reply"></textarea><button class="btn" type="submit">Send</button></form>`;
+      v.querySelector('form').addEventListener('submit',async e=>{
+        e.preventDefault();const ta=v.querySelector('textarea');const t=ta.value.trim();if(!t)return;
+        try{await api('POST','/api/admin/chats/'+id+'/reply',{text:t});ta.value='';await openChat(id,true);await loadChats()}catch(err){toast(err.message,true)}
+      });
+      v.querySelector('[data-del]').addEventListener('click',async()=>{if(!confirm('Delete this chat?'))return;try{await api('DELETE','/api/admin/chats/'+id);OPEN=null;v.innerHTML='<p class="hint">Chat deleted.</p>';v.dataset.id='';await loadChats()}catch(err){toast(err.message,true)}});
+    }
+    const log=v.querySelector('.tlog');
+    const atBottom=log.scrollTop+log.clientHeight>=log.scrollHeight-40;
+    log.textContent='';
+    c.messages.forEach(m=>{
+      const d=document.createElement('div');d.className='msg'+(m.from==='visitor'?'':' out');d.textContent=m.text;
+      const s=document.createElement('small');s.textContent=(m.from==='visitor'?'Customer':m.via==='ai'?'AI assistant':m.via==='whatsapp'?'You (WhatsApp)':'You')+' · '+new Date(m.ts).toLocaleString();d.appendChild(s);log.appendChild(d);
+    });
+    if(atBottom||!quiet)log.scrollTop=log.scrollHeight;
+  }catch{}
+}
+
+/* ---------- reviews ---------- */
+function renderReviews(){
+  const root=$('#tab-reviews');root.textContent='';
+  const p=document.createElement('p');p.className='hint';p.textContent='Reviews posted by visitors. Deleting removes them from the site immediately.';root.appendChild(p);
+  const all=[];
+  Object.keys(S.reviews||{}).forEach(pid=>(S.reviews[pid]||[]).forEach(r=>all.push({pid,r})));
+  all.sort((a,b)=>String(b.r.date).localeCompare(String(a.r.date)));
+  if(!all.length){const e=document.createElement('p');e.className='hint';e.textContent='No reviews yet.';root.appendChild(e);return}
+  all.forEach(({pid,r})=>{
+    const d=document.createElement('div');d.className='rev';
+    const L=document.createElement('div');
+    const h=document.createElement('div');
+    const st='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
+    h.innerHTML='<strong></strong> · <span></span> · <small></small>';
+    h.children[0].textContent=r.name;h.children[1].textContent=st+'  '+pname(pid);
+    h.children[2].textContent=new Date(r.date).toLocaleString();
+    const t=document.createElement('p');t.textContent=r.text;
+    L.append(h,t);
+    const b=document.createElement('button');b.className='btn ghost';b.type='button';b.textContent='Delete';
+    b.addEventListener('click',async()=>{
+      if(!confirm('Delete this review?'))return;
+      try{await api('DELETE',`/api/admin/reviews/${pid}/${r.id}`);S.reviews[pid]=S.reviews[pid].filter(x=>x.id!==r.id);renderReviews();toast('Review deleted')}catch(err){toast(err.message,true)}
+    });
+    d.append(L,b);root.appendChild(d);
+  });
+}
+
+function renderAll(){renderProducts();renderStock();renderLooks();renderGallery();renderHelp();renderSite();renderAI();renderReviews();if(tab==='chats')loadChats()}
+setInterval(()=>{if(S&&!$('#app').hidden)loadChats()},6000);
+(async()=>{try{await refresh();renderAll();selectTab('products')}catch{showLogin()}})();
+</script>
+</body>
+</html>
